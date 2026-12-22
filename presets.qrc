@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/presets">
+        <file alias="Starry Sky.json">data/presets/Starry Sky.json</file>
+        <file alias="Maze.json">data/presets/Maze.json</file>
+        <file alias="Rain.json">data/presets/Rain.json</file>
+        <file alias="Disco Lights.json">data/presets/Disco Lights.json</file>
+        <file alias="Snow.json">data/presets/Snow.json</file>
+        <file alias="Honeycomb.json">data/presets/Honeycomb.json</file>
+    </qresource>
+</RCC>
