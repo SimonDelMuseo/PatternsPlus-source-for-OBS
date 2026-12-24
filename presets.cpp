@@ -10,6 +10,7 @@
 #include <QFileInfo>
 #include <QMessageBox>
 #include <QStringList>
+#include <QTimer>
 
 #include <util/bmem.h>
 
@@ -197,6 +198,22 @@ static bool preset_apply(obs_source_t *source, const QString &name,
     return true;
 }
 
+static void preset_refresh_source(obs_source_t *source)
+{
+    obs_source_t *ref = obs_source_get_ref(source);
+    if (!ref)
+        return;
+    if (!qApp) {
+        obs_source_update_properties(ref);
+        obs_source_release(ref);
+        return;
+    }
+    QTimer::singleShot(0, qApp, [ref]() {
+        obs_source_update_properties(ref);
+        obs_source_release(ref);
+    });
+}
+
 static bool preset_changed(obs_properties_t *props, obs_property_t *,
                    obs_data_t *settings)
 {
@@ -215,7 +232,7 @@ static bool preset_changed(obs_properties_t *props, obs_property_t *,
         preset_restore(settings);
         obs_data_set_string(settings, PRESET_KEY, "");
         obs_source_update(source, settings);
-        obs_source_update_properties(source);
+        preset_refresh_source(source);
         return false;
     }
 
@@ -232,7 +249,7 @@ static bool preset_changed(obs_properties_t *props, obs_property_t *,
         last.clear();
         obs_source_update(source, settings);
     }
-    obs_source_update_properties(source);
+    preset_refresh_source(source);
     return false;
 }
 

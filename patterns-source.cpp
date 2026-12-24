@@ -2200,6 +2200,8 @@ static void patterns_get_defaults(obs_data_t *settings)
     mixer_defaults(settings);
 }
 
+#define PATTERNS_VERSION "1.0.0"
+
 static obs_properties_t *patterns_get_properties(void *data)
 {
     auto *s = static_cast<PatternsSource *>(data);
@@ -2220,6 +2222,15 @@ static obs_properties_t *patterns_get_properties(void *data)
     obs_property_t *mix = obs_properties_get(props, "mix");
     if (mix)
         obs_property_set_visible(mix, mix_active(count));
+
+    obs_properties_add_text(
+        props, "signature",
+        "<a href=\"https://github.com/SimonDelMuseo/"
+        "PatternsPlus-source-for-OBS/releases\">Patterns+</a> ("
+        PATTERNS_VERSION ") by "
+        "<a href=\"https://simondelmuseo.github.io/estudio33/\">"
+        "SimónDelMuseo</a>",
+        OBS_TEXT_INFO);
     return props;
 }
 
@@ -2734,6 +2745,16 @@ static void patterns_video_render(void *data, gs_effect_t *)
             gs_draw_sprite(nullptr, 0, cx, cy);
     }
 
+    gs_effect_set_float(g_p_density, (float)s->general.density);
+    gs_effect_set_vec2(g_p_scroll, &scroll);
+    gs_effect_set_vec2(g_p_gid_bias, &bias_vec);
+    gs_effect_set_vec2(g_p_grain_bias, &grain_vec);
+    gs_effect_set_float(g_p_paint_bg, 0.0f);
+    gs_effect_set_float(g_p_global_opacity,
+                (float)s->general.opacity * 0.01f);
+    while (gs_effect_loop(s->effect, "Draw"))
+        gs_draw_sprite(nullptr, 0, cx, cy);
+
     {
         const double pf = s->motion.px_speed * 0.01;
         const double cell2 = cell * (s->motion.px_scale * 0.01);
@@ -2767,17 +2788,6 @@ static void patterns_video_render(void *data, gs_effect_t *)
         while (gs_effect_loop(s->effect, "Draw"))
             gs_draw_sprite(nullptr, 0, cx, cy);
     }
-
-    gs_effect_set_float(g_p_density, (float)s->general.density);
-    gs_effect_set_vec2(g_p_scroll, &scroll);
-    gs_effect_set_vec2(g_p_gid_bias, &bias_vec);
-    gs_effect_set_vec2(g_p_grain_bias, &grain_vec);
-    gs_effect_set_float(g_p_paint_bg, 0.0f);
-    gs_effect_set_float(g_p_global_opacity,
-                (float)s->general.opacity * 0.01f);
-
-    while (gs_effect_loop(s->effect, "Draw"))
-        gs_draw_sprite(nullptr, 0, cx, cy);
     gs_enable_framebuffer_srgb(previous);
 }
 
