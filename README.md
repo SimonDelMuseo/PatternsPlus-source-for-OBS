@@ -1,84 +1,84 @@
-Una fuente para OBS que genera patrones estáticos o animados mediante un shader GPU, pensada para usarse como fondos o superposiciones.
+An OBS source that generates static or animated patterns via a GPU shader, designed to be used as backgrounds or overlays.
 ---
 
-## INFORMACIÓN GENERAL
-IMPORTANTE: HACER DOBLE CLIC EN EL MANEJADOR DE DESPLAZAMIENTO DE LA PROPIEDAD DEVUELVE A ESTA A SU POSICIÓN POR DEFECTO.
+## GENERAL INFORMATION
+IMPORTANT: DOUBLE-CLICKING A PROPERTY'S SLIDER HANDLE RETURNS IT TO ITS DEFAULT VALUE.
 
-### SISTEMA DE PRESETS
-- Desplegable "Preset": "Ninguno" + 6 presets de fábrica (Cielo estrellado, Laberinto, Lluvia, Luces disco, Nieve, Panal) + los presets que guardes como usuario.
-- Botones: "Exportar preset", "Importar preset", "Eliminar preset".
-    - Los presets son archivos JSON: se exportan e importan desde cualquier carpeta.
-    - "Eliminar preset" sólo aparece con un preset de usuario seleccionado; los de fábrica no se pueden borrar ni sobrescribir.
+### PRESET SYSTEM
+- "Preset" dropdown: "None" + 6 factory presets (Starry Sky, Maze, Rain, Disco Lights, Snow, Honeycomb) + the presets you save as a user.
+- Buttons: "Export preset", "Import preset", "Delete preset".
+    - Presets are JSON files: they are exported and imported from any folder.
+    - "Delete preset" only appears with a user preset selected; factory presets cannot be deleted or overwritten.
 
-### FONDO
-- "Pintar fondo": Color y opacidad propios. Si está apagado, el fondo es transparente.
+### BACKGROUND
+- "Paint background": Own color and opacity. When off, the background is transparent.
 
-### FORMAS
-- 10 tipos de forma:
-    - Círculo.
-    - Cuadrado.
-    - Diamante.
-    - Cruz.
-    - Polígono (3 a 12 lados).
-    - Estrella.
-    - Línea horizontal.
-    - Línea vertical.
-    - Imagen personalizada: Archivo de imagen (png · jpg · jpeg · bmp · gif · tga).
-    - Fuente de OBS.
-- Puedes añadir hasta 8 formas al patrón usando los botones "+ Añadir forma" / "- Quitar forma".
+### SHAPES
+- 10 shape types:
+    - Circle.
+    - Square.
+    - Diamond.
+    - Plus.
+    - Polygon (3 to 12 sides).
+    - Star.
+    - Horizontal line.
+    - Vertical line.
+    - Custom image: Image file (png · jpg · jpeg · bmp · gif · tga).
+    - OBS source.
+- You can add up to 8 shapes to the pattern using the "+ Add shape" / "- Remove shape" buttons.
 
-### GEOMETRÍA
-- Tamaño.
-- Rotación
-- Lados del polígono (visible sólo con polígonos).
+### GEOMETRY
+- Size.
+- Rotation
+- Polygon sides (visible only with polygons).
 
-### ESTILO
-- Relleno: Color, opacidad y suavidad de borde.
-- Degradado de relleno: 3 formas de degradado (lineal, radial y diamante) con inversión de colores y dirección en grados.
-- Grano: Opacidad y tamaño de partícula (ruido sobre el relleno).
-- Textura de relleno: Imagen o fuente de OBS superpuesta al relleno de cualquier forma.
-- Contorno: Color, degradado (mismas opciones), opacidad y grosor.
-- Resplandor (neón): Intensidad y color.
-- Sombra: Opacidad, ángulo de la luz, distancia, color y desenfoque (Lineal, dual. radial, gaussiano + cantidad).
+### STYLE
+- Fill: Color, opacity and edge smoothness.
+- Fill gradient: 3 gradient types (linear, radial and diamond) with color inversion and direction in degrees.
+- Grain: Opacity and particle size (noise over the fill).
+- Fill texture: Image or OBS source overlaid on the fill of any shape.
+- Outline: Color, gradient (same options), opacity and thickness.
+- Glow (neon): Intensity and color.
+- Shadow: Opacity, light angle, distance, color and blur (linear, dual, radial, gaussian + amount).
 
-### MOVIMIENTO
-- Auto-rotación en grados por segundo (positivo o negativo).
-- Desplazamiento dentro de la celda: Ninguno, orbital, oleaje, aleatorio, caída, con cantidad y frecuencia.
-- Pulso: Intensidad y velocidad.
+### MOVEMENT
+- Auto-rotation in degrees per second (positive or negative).
+- Displacement within the cell: none, orbital, wave, random, fall, with amount and frequency.
+- Pulse: Intensity and speed.
 
-### VARIACIÓN
-- Visibilidad: Ninguna, estática y animada (% de formas ocultas y velocidad).
-- Centelleo: Intensidad y velocidad.
-- Variación de tamaño, de rotación y de tono (matiz).
+### VARIATION
+- Visibility: none, static and animated (% of hidden shapes and speed).
+- Twinkle: Intensity and speed.
+- Size, rotation and hue variation.
 
-### MEZCLADOR (Mezcla las formas dentro del patrón)
-- Mezcla: Reparte aleatoriamente cada celda entre las formas (visible sólo con 2 o más formas).
-- Opacidad mezcla: Maestro de opacidad de toda la salida.
-- Viñeta: Transparencia radial que atenúa sólo las formas hacia las esquinas.
+### MIXER (Mixes the shapes within the pattern)
+- Mix: Randomly assigns each cell to the shapes (visible only with 2 or more shapes).
+- Mix opacity: Master opacity for the entire output.
+- Vignette: Radial transparency that attenuates only the shapes toward the corners.
 - GENERAL:
-    - Rejilla: Cuadrada, escalonada, hexagonal, rombo, polar y aleatoria.
-    - Densidad (número de celdas).
-    - Simetría (espejo): Sin espejo, izquierda-derecha, arriba-abajo y ambas, con Nº de reflejos (1 a 16; con "Ambas" = N×N copias).
-- MOVIMIENTO (global):
-    - Desplazamiento: Velocidad, ángulo y tipo (Lineal, triangular, rebote, ease in/out, órbita y aleatorio) con frecuencia.
-    - Deriva: Intensidad y velocidad (balanceo suave y continuo del patrón).
-    - Mover con audio: elige una fuente de audio y la intensidad.
-    - Capa 2 (parallax): una segunda capa del patrón a diferente escala, velocidad y opacidad.
-- Botón "Mezclador por defecto" para restablecer todas las propiedades del Mezclador.
+    - Grid: Square, staggered, hexagonal, diamond, polar and random.
+    - Density (number of cells).
+    - Mirror symmetry: no mirror, left-right, top-bottom and both, with No. of reflections (1 to 16; with "Both" = N×N copies).
+- MOVEMENT (global):
+    - Displacement: Speed, angle and type (linear, triangle, bounce, ease in/out, orbit and random) with frequency.
+    - Drift: Intensity and speed (smooth, continuous sway of the pattern).
+    - Move with audio: choose an audio source and the intensity.
+    - Layer 2 (parallax): a second layer of the pattern at a different scale, speed and opacity.
+- "Mixer by default" button to reset all Mixer properties.
 
-### RENDIMIENTO Y VARIOS:
-- Scroll continuo sin parpadeos: el patrón se envuelve por celda, de modo que las mezclas, variaciones, visibilidad, centelleo y tono no se re-sorteán en los saltos.
-- Interfaz traducida a 9 idiomas: alemán · inglés · español · francés · italiano · japonés · coreano · ruso · chino simplificado.
-- Firma del desarrollador con enlaces a las releases y a la web.
+### PERFORMANCE AND MISCELLANEOUS:
+- Flicker-free continuous scrolling: the pattern wraps per cell, so mixes, variations, visibility, twinkle and hue are not re-randomized on the jumps.
+- Interface translated into 9 languages: German · English · Spanish · French · Italian · Japanese · Korean · Russian · Simplified Chinese.
+- Developer signature with links to the releases and the website.
 
-![Preset Laberinto](images-readme/laberinto.png)
+![Preset Maze](images-readme/laberinto.png)
 
-![Preset Luces disco](images-readme/disco%20retro.png)
+![Preset Disco Lights](images-readme/disco%20retro.png)
 
-![Preset Nieve](images-readme/nieve.png)
+![Preset Snow](images-readme/nieve.png)
 
-![Preset Panal](images-readme/panal.png)
+![Preset Honeycomb](images-readme/panal.png)
 ---
 
-## 📜 NOTA PERSONAL
-Este plugin es y siempre será GRATIS. Es mi manera de agradecer a la comunidad por todas las contribuciones de las que he aprendido tanto en mis proyectos.
+## 📜 PERSONAL NOTE
+This plugin is and will always be FREE. It's my way of thanking the community for all the contributions from which I've learned so much in my projects.
